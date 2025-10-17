@@ -30,3 +30,5 @@ coverage/
 
 # Misc
 .claude/
+
+/generated/prisma
