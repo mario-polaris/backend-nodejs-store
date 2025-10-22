@@ -6,6 +6,8 @@ import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
 import { ProductsModule } from './products/products.module';
 import { CategoriesModule } from './categories/categories.module';
+import { RedisModule } from './redis/redis.module';
+import { CartModule } from './cart/cart.module';
 
 @Module({
   imports: [
@@ -13,9 +15,11 @@ import { CategoriesModule } from './categories/categories.module';
       isGlobal: true,
     }),
     PrismaModule,
+    RedisModule,
     AuthModule,
     ProductsModule,
     CategoriesModule,
+    CartModule,
   ],
   controllers: [AppController],
   providers: [AppService],
