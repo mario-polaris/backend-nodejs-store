@@ -36,11 +36,15 @@ export class CartService {
   }
 
   async getCart(userId: string): Promise<Cart> {
-    const data = await this.redis.get(this.getCartKey(userId));
+    const key = this.getCartKey(userId);
+    const data = await this.redis.get(key);
 
     if (!data) {
       return { userId, items: [], total: 0 };
     }
+
+    // Refresh TTL on access to prevent expiry during active session
+    await this.redis.expire(key, CART_TTL);
 
     const items: CartItem[] = JSON.parse(data);
     const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
